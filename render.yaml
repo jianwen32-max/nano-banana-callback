@@ -1,0 +1,12 @@
+
+  # Render部署配置
+  services:
+    - type: web
+      name: nano-banana-callback
+      runtime: python
+      buildCommand: pip install -r requirements.txt
+      startCommand: gunicorn app:app -w 1 -k gthread --threads 2 --bind
+  0.0.0.0:$PORT
+      envVars:
+        - key: PORT
+          value: 10000
